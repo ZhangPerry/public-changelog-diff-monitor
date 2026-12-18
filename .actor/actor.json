@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "public-changelog-diff-monitor",
+  "title": "Public Changelog & Release Notes Monitor (JSON + Diffs)",
+  "description": "Monitors public software /changelog pages and GitHub Releases Atom feeds, extracts structured release entries (version, date, title, breaking/security/feature/fix tags), detects new releases against baseline snapshots, and pushes optional n8n/Slack/Discord webhooks. Respects robots.txt; zero PII.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "usesStandbyMode": false,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "../"
+}

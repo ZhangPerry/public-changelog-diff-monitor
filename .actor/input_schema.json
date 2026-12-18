@@ -1,0 +1,58 @@
+{
+  "title": "Public Changelog & Release Notes Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Public Changelog or Releases URLs",
+      "type": "array",
+      "description": "Public /changelog pages, RSS/Atom feeds, or GitHub /owner/repo/releases URLs (automatically upgraded to official .atom feed).",
+      "editor": "stringList",
+      "default": [
+        "https://github.com/vercel/next.js/releases",
+        "https://linear.app/changelog",
+        "https://github.com/n8n-io/n8n/releases"
+      ],
+      "prefill": [
+        "https://github.com/vercel/next.js/releases",
+        "https://linear.app/changelog",
+        "https://github.com/n8n-io/n8n/releases"
+      ]
+    },
+    "maxReleasesPerSource": {
+      "title": "Max Recent Releases Per Source",
+      "type": "integer",
+      "description": "Maximum number of latest release entries to return per URL.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "previousSnapshots": {
+      "title": "Previous Baseline Snapshots (Optional)",
+      "type": "array",
+      "description": "Prior run output items used to detect newly published releases since your last scheduled check.",
+      "editor": "json",
+      "default": []
+    },
+    "webhookUrl": {
+      "title": "New Release Alert Webhook URL (Optional)",
+      "type": "string",
+      "description": "Optional n8n, Slack, or Discord webhook URL notified when new releases are detected.",
+      "editor": "textfield"
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "Check each host's robots.txt before fetching and skip disallowed paths.",
+      "default": true
+    },
+    "requestDelayMs": {
+      "title": "Polite Delay Between Requests (ms)",
+      "type": "integer",
+      "default": 350,
+      "minimum": 100,
+      "maximum": 5000
+    }
+  },
+  "required": ["urls"]
+}

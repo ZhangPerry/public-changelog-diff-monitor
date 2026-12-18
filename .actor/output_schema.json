@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Public Changelog & Release Notes Monitor Output",
+  "description": "Structured latest software releases, semantic change categories (breaking, security, feature, fix), snapshot hashes, and new-release diffs.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Structured Changelog & Release Dataset",
+      "description": "Dataset items containing extracted public releases, version/date metadata, change tags, and new-release diffs.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Run statistics, parsed sources count, new releases detected, and webhook status.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "source": { "type": "string" },
+      "url": { "type": "string" },
+      "sourceType": { "type": "string" },
+      "status": { "type": "string" },
+      "releaseCount": { "type": "integer" },
+      "latestVersion": { "type": ["string", "null"] },
+      "latestDate": { "type": ["string", "null"] },
+      "hasBreakingChange": { "type": "boolean" },
+      "hasSecurityFix": { "type": "boolean" },
+      "newReleasesCount": { "type": "integer" },
+      "capturedAtUtc": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Latest Releases Overview",
+      "transformation": {
+        "fields": ["source", "sourceType", "status", "releaseCount", "latestVersion", "latestDate", "hasBreakingChange", "hasSecurityFix", "newReleasesCount", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "source": { "label": "Source", "format": "text" },
+          "sourceType": { "label": "Format", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "releaseCount": { "label": "Releases", "format": "number" },
+          "latestVersion": { "label": "Latest Version", "format": "text" },
+          "latestDate": { "label": "Latest Date", "format": "text" },
+          "hasBreakingChange": { "label": "Breaking", "format": "boolean" },
+          "hasSecurityFix": { "label": "Security", "format": "boolean" },
+          "newReleasesCount": { "label": "New Diff", "format": "number" },
+          "url": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

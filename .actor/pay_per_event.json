@@ -1,0 +1,17 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor Run Start",
+    "eventDescription": "One-time initialization charge when a changelog monitoring run starts.",
+    "eventPriceUsd": 0.005
+  },
+  "changelog-parsed": {
+    "eventTitle": "Changelog Source Parsed",
+    "eventDescription": "Charged per public changelog page or release feed successfully parsed into structured release entries. Blocked, robots-disallowed, or failed URLs are never charged.",
+    "eventPriceUsd": 0.015
+  },
+  "release-diff-detected": {
+    "eventTitle": "Release Diff Evaluated",
+    "eventDescription": "Charged once per source when baseline snapshot comparison is enabled to compute newly published releases and breaking-change alerts.",
+    "eventPriceUsd": 0.01
+  }
+}
