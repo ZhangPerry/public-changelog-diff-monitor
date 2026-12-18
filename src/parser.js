@@ -2,7 +2,10 @@ import crypto from "node:crypto";
 import * as cheerio from "cheerio";
 
 function clean(s) {
-  return String(s || "").replace(/\s+/g, " ").trim();
+  return String(s || "")
+    .replace(/[\u200B-\u200D\u2060\uFEFF]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export function extractVersion(text) {
@@ -12,7 +15,7 @@ export function extractVersion(text) {
 
 export function extractDate(text) {
   const s = String(text || "");
-  const iso = s.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+  const iso = s.match(/(?<!\d)(20\d{2}-\d{2}-\d{2})(?!\d)/);
   if (iso) return iso[1];
   const human = s.match(/\b((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+20\d{2}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\s+20\d{2})\b/i);
   if (human) {

@@ -34,20 +34,22 @@ const atomRes = parseChangelogDocument({ url: "https://github.com/acme/sdk/relea
 assert.equal(atomRes.status, "ok");
 assert.equal(atomRes.releaseCount, 2);
 assert.equal(atomRes.latestVersion, "v2.0.0");
+assert.equal(atomRes.latestDate, "2026-12-17", `Expected ISO date 2026-12-17 from <updated>, got ${atomRes.latestDate}`);
 assert.equal(atomRes.hasBreakingChange, true);
 assert.equal(atomRes.hasSecurityFix, true);
-console.log("TEST 3 PASS: Atom feed parsed with breaking + security classification");
+console.log("TEST 3 PASS: Atom feed parsed with ISO date + breaking + security classification");
 
-// Test 4: HTML /changelog parsing
+// Test 4: HTML /changelog parsing + invisible Unicode stripping (\u2060)
 const sampleHtml = `<!doctype html><html><body><main>
-  <article><h2>December 2026 — Instant Diff Webhooks</h2><time datetime="2026-12-16">Dec 16, 2026</time><p>Introducing instant Slack and n8n webhook alerts for new features.</p></article>
+  <article><h2>December 2026 — Instant Diff Webhooks\u2060</h2><time datetime="2026-12-16T08:00:00Z">Dec 16, 2026</time><p>Introducing instant Slack and n8n webhook alerts for new features.</p></article>
   <article><h2>v1.4.0 — Faster Search Index</h2><time datetime="2026-12-02">Dec 2, 2026</time><p>Improved query performance and fixed filter regression.</p></article>
 </main></body></html>`;
 const htmlRes = parseChangelogDocument({ url: "https://acme.example.com/changelog", sourceLabel: "acme.example.com", contentType: "text/html", body: sampleHtml, maxReleases: 5 });
 assert.equal(htmlRes.status, "ok");
 assert.equal(htmlRes.releaseCount, 2);
 assert.equal(htmlRes.latestDate, "2026-12-16");
-console.log("TEST 4 PASS: HTML changelog parsed cleanly");
+assert.equal(htmlRes.releases[0].title.includes("\u2060"), false, "Invisible \\u2060 was not stripped!");
+console.log("TEST 4 PASS: HTML changelog parsed cleanly with zero-width Unicode stripped");
 
 // Test 5: Release diff detects newly published breaking release against baseline
 const prev = { releases: [atomRes.releases[1]] };
