@@ -49,6 +49,7 @@
     "requestDelayMs": {
       "title": "Polite Delay Between Requests (ms)",
       "type": "integer",
+      "description": "Polite delay between sequential page fetches to avoid rate limits.",
       "default": 350,
       "minimum": 100,
       "maximum": 5000
